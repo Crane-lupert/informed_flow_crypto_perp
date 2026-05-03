@@ -55,22 +55,26 @@ def main() -> int:
     print(f"[xs] {len(valid_ts)} timestamps with ≥ {N_QUINTILES} eligible symbols")
 
     # Per-ts portfolio returns at 24h horizon
+    # SIGN CORRECTION (post user-feedback 2026-05-03): cross-sectional alpha
+    # has POSITIVE IC under -zscore convention, opposite of BTC TS IC.
+    # Same fade-the-crowd mechanism manifests inversely cross-section.
+    # Therefore: Q5 (signal HIGH = top-traders SHORT) → LONG (that asset
+    # outperforms cross-sectionally); Q1 (signal LOW = top-traders LONG) → SHORT.
     def _portfolio(g: pd.DataFrame) -> pd.Series:
-        q1 = g.loc[g["xs_quintile"] == 1, "ret_24h_fwd"]
-        q5 = g.loc[g["xs_quintile"] == N_QUINTILES, "ret_24h_fwd"]
+        q5_long = g.loc[g["xs_quintile"] == N_QUINTILES, "ret_24h_fwd"]
+        q1_short = g.loc[g["xs_quintile"] == 1, "ret_24h_fwd"]
         market = g["ret_24h_fwd"].mean()
         return pd.Series({
             "n_eligible": len(g),
-            "q1_long_ret": q1.mean() if len(q1) else np.nan,
-            "q5_short_ret": q5.mean() if len(q5) else np.nan,
+            "q5_long_ret": q5_long.mean() if len(q5_long) else np.nan,
+            "q1_short_ret": q1_short.mean() if len(q1_short) else np.nan,
             "market_ret": market,
         })
 
     xs = p.groupby("ts").apply(_portfolio).reset_index()
-    # Long-short returns
-    xs["ls_ret"] = xs["q1_long_ret"] - xs["q5_short_ret"]
-    # Hedged: subtract market mean (already implicit in L-S, but recompute explicitly)
-    xs["ls_ret_hedged"] = xs["ls_ret"] - 0  # L-S is already market-mean-neutral; identity for now
+    # Long-short returns: long Q5, short Q1 (sign-corrected per cross-sectional convention)
+    xs["ls_ret"] = xs["q5_long_ret"] - xs["q1_short_ret"]
+    xs["ls_ret_hedged"] = xs["ls_ret"] - 0  # L-S is already market-mean-neutral
     # BTC-dominance overlay would be another column if we want a separate hedge; skip in dry-run
 
     out_path = manifest.REPO_ROOT / "data" / "parquet" / "xs_returns.parquet"
@@ -102,9 +106,10 @@ def main() -> int:
         "ls_annualized_sharpe_daily_resample": float(annualized_sharpe),
         "ls_win_rate_24h_overlap": float((valid["ls_ret"] > 0).mean()),
         "ls_win_rate_daily_resample": float((daily["ls_ret"] > 0).mean()),
-        "q1_mean_24h_overlap": float(valid["q1_long_ret"].mean()),
-        "q5_mean_24h_overlap": float(valid["q5_short_ret"].mean()),
+        "q5_long_mean_24h_overlap": float(valid["q5_long_ret"].mean()),
+        "q1_short_mean_24h_overlap": float(valid["q1_short_ret"].mean()),
         "market_mean_24h_overlap": float(valid["market_ret"].mean()),
+        "sign_convention": "Q5 (signal HIGH = top-trader SHORT) LONG, Q1 (signal LOW = top-trader LONG) SHORT — cross-sectional fade-the-crowd",
     }
     print("\n[xs] L/S portfolio summary:")
     for k, v in summary.items():
