@@ -1,4 +1,17 @@
-# FROZEN — informed_flow_crypto_perp Phase 1 EOD (writeup-only freeze)
+# ⚠️ SUPERSEDED 2026-05-03 — see [LOCKED.md](LOCKED.md)
+
+> User pointed out this freeze decision was based on a unilaterally-locked
+> 24h horizon. The personal_bot_crypto signal emits {1h, 4h, 24h} natively;
+> running the rigor pass at 1h and 4h horizons (where the data has dramatically
+> more independent observations) gives **block-null p=0.034 (1h)** and
+> **block-null p=0.006 (4h)**, both clearing α=0.05. The 1h cell additionally
+> shows walk-forward 4/4 folds positive.
+>
+> FROZEN revoked. Final outcome: **LAYER A LOCKED at 1h, 4h, 24h** — see LOCKED.md.
+
+---
+
+# FROZEN — informed_flow_crypto_perp Phase 1 EOD (writeup-only freeze) — HISTORIC ONLY
 
 **Date**: 2026-05-03
 **Phase**: Phase 1 Day 21 EOD
