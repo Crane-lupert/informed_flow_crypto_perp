@@ -28,6 +28,14 @@ PHASE_0_TASK_ORDER: tuple[str, ...] = (
     "day5_baseline_compute",
     "day6_sample_power_gate_h",
     "day7_kill_gate_eval",
+    # Phase 1 from here
+    "day8_lt1_panel",
+    "day13_xs_quintile_hedge",
+    "day14_mid_checkpoint_layer_a",
+    "day15_cohort_heterogeneity",
+    "day17_absorption_gate",
+    "day19_rigor_pass",
+    "day21_phase1_outcome",
 )
 
 
