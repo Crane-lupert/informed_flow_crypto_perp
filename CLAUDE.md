@@ -103,7 +103,7 @@ Resume entry: `python -m informed_flow_crypto_perp.resume`. RAM-only state 금�
 **Public research artifact only**. personal_bot_crypto signal 모듈만 lift.
 
 - **Lift 포함**: `signals/ls_ratio_gated.py` + `signals/ls_ratio.py` + `signals/dominance.py` + `data_cache/` + backtest scripts + IC sweep + cost sensitivity + walk-forward + permutation
-- **Lift 제외**: `paper_loop.py` / `live/testnet_adapter.py` / `RiskLimits` / `OrderRateLimiter` / `ExchangeOutageGuard` / mainnet cutover protocol / 20-intent parity diff / killswitch drill / `.env.live` / `place_orders=True`
+- **Lift 제외**: `paper_loop.py` / `live/testnet_adapter.py` / `RiskLimits` / `OrderRateLimiter` / `ExchangeOutageGuard` / mainnet cutover protocol / 20-intent parity diff / killswitch drill / live API credentials / `place_orders=True`
 
 README boundary section 의무 (이미 README.md 첫 section 명시).
 

@@ -116,10 +116,6 @@
       "Write(D:/vscode/activist-intent-llm/**)",
       "Edit(D:/vscode/sin-controversy-pilot/**)",
       "Write(D:/vscode/sin-controversy-pilot/**)",
-      "Edit(D:/vscode/personal_bot_crypto/live/**)",
-      "Write(D:/vscode/personal_bot_crypto/live/**)",
-      "Edit(D:/vscode/personal_bot_crypto/.env.live)",
-      "Write(D:/vscode/personal_bot_crypto/.env.live)",
 
       "Edit(./.env)",
       "Write(./.env)"

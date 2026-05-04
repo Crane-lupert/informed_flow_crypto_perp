@@ -1,9 +1,9 @@
 # informed_flow_crypto_perp
 
-> **Status (2026-05-04):** Phase 1 **LAYER A LOCKED** with Day 22 robustness extensions.
-> See [LOCKED.md](./LOCKED.md) for full evidence + [SUPPLEMENT.md](./SUPPLEMENT.md) for Day-22 robustness checks (cohort robustness, TS multi-asset implementation, cost-aware multi-horizon, combined portfolio).
+> **Status (2026-05-04): RETRACTED — failed deployment.**
+> The Phase 1 LAYER A LOCKED headline of Sharpe +7.92 (1h cell) was a 30-day Binance fapi REST cap sample that deflated 13× on a Binance Vision 4.4-year multi-year panel: 1h +0.59 (HAC p=0.27, not significant), 4h +0.94 gross (HAC t=2.29 p=0.022, statistically clean), 24h +0.59 (not significant). An adaptive regime-detection follow-up (Sharpe +1.35) collapsed to **−0.22** after honest `shift(forward_horizon + 1) = shift(25)` lookahead correction (lookahead bias magnitude **+1.57 Sharpe units**). At the surviving 4h gross +0.94 cell, transaction costs (~408%/yr always-on quintile L/S) systematically exceed gross alpha (~+54%/yr) across all tested configurations (always-on, threshold-gated |z|>3, multi-signal combined, cohort-static), so net Sharpe is negative under any reasonable cost regime.
 >
-> **Trading-realistic headline**: TS multi-asset @ 4h, OOS Sharpe **+3.85** (in-sample sign frozen), or combined BTC/ETH-FOLLOW + mid-cap-FADE portfolio NET Sharpe **+4.91** (cost-after, 50/50 weight). The earlier headline of +7.92 at 1h is *gross-only* and net-busted; cross-section sort is more in-sample-fitted than the per-coin TS implementation.
+> **See [RETRACTED.md](./RETRACTED.md) for the full retraction document and 4-pitfall methodology lessons (sample-window inflation, adaptive lookahead bias, crypto cost regime, multi-signal IC dilution).** The narrative below is preserved as the at-lock historical record.
 
 ---
 
@@ -48,7 +48,7 @@ This repository is a **public research artifact** — academic-grade reproducibi
 | Cross-coin extension | `RiskLimits` / `OrderRateLimiter` |
 | Backtest + walk-forward | `ExchangeOutageGuard` / killswitch |
 | DSR / BH-FDR / bootstrap / HAC / block-null | `mainnet_cutover` / 20-intent parity |
-| Streamlit dashboard + paper draft | `.env.live` / mainnet API keys |
+| Streamlit dashboard + paper draft | live API credentials / mainnet API keys |
 
 ### Reproducibility
 
@@ -133,7 +133,7 @@ BTC/ETH 의 within-coin time-series mean-reversion (TS IC = −0.29, −0.18) �
 | Cross-coin extension | `RiskLimits` / `OrderRateLimiter` |
 | Backtest + walk-forward | `ExchangeOutageGuard` / killswitch |
 | DSR / BH-FDR / bootstrap / HAC / block-null | `mainnet_cutover` / 20-intent parity |
-| Streamlit dashboard + 논문 draft | `.env.live` / mainnet API keys |
+| Streamlit dashboard + 논문 draft | live API credentials / mainnet API keys |
 
 ### 재현 방법
 
