@@ -1,7 +1,9 @@
 # informed_flow_crypto_perp
 
-> **Status (2026-05-04):** Phase 1 **LAYER A LOCKED** at 1h / 4h / 24h horizons.
-> See [LOCKED.md](./LOCKED.md) for full evidence + economic narrative.
+> **Status (2026-05-04):** Phase 1 **LAYER A LOCKED** with Day 22 robustness extensions.
+> See [LOCKED.md](./LOCKED.md) for full evidence + [SUPPLEMENT.md](./SUPPLEMENT.md) for Day-22 robustness checks (cohort robustness, TS multi-asset implementation, cost-aware multi-horizon, combined portfolio).
+>
+> **Trading-realistic headline**: TS multi-asset @ 4h, OOS Sharpe **+3.85** (in-sample sign frozen), or combined BTC/ETH-FOLLOW + mid-cap-FADE portfolio NET Sharpe **+4.91** (cost-after, 50/50 weight). The earlier headline of +7.92 at 1h is *gross-only* and net-busted; cross-section sort is more in-sample-fitted than the per-coin TS implementation.
 
 ---
 
