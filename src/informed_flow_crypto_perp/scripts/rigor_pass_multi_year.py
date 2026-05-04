@@ -28,8 +28,8 @@ from scipy import stats
 from .. import manifest
 
 
-N_BLOCK_PERM = 1000
-N_BOOTSTRAP = 500
+N_BLOCK_PERM = 200   # smaller for big-panel speed; p resolution ~0.005 still adequate
+N_BOOTSTRAP = 200
 RNG_SEED = 42
 
 # Cohort labels for Phase 2 (uses Phase 1 cap-based as starting point)
@@ -37,19 +37,21 @@ LARGE_CAP = {"BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT", "BNB/USDT:USDT",
 
 
 def _ls_returns(panel: pd.DataFrame, target_col: str, n_q: int = 5) -> pd.Series:
+    """Per-ts cross-sectional quintile L/S using transform-style assignment.
+
+    Use .transform() rather than .apply() to avoid the duplicate-index
+    issue that hits when some ts groups have <n_q rows.
+    """
     p = panel.copy()
     if "ts" not in p.columns:
         p = p.reset_index()
 
-    def _assign(g):
-        s = g["signal_raw"].dropna()
-        out = pd.Series(np.nan, index=g.index, dtype=float)
-        if len(s) >= n_q:
-            q = pd.qcut(s.rank(method="first"), n_q, labels=False) + 1
-            out.loc[s.index] = q.astype(float).values
-        return out
+    def _q_rank(s: pd.Series) -> pd.Series:
+        if s.notna().sum() < n_q:
+            return pd.Series([np.nan] * len(s), index=s.index)
+        return pd.qcut(s.rank(method="first"), n_q, labels=False).astype("float") + 1
 
-    p["q"] = p.groupby("ts", group_keys=False, sort=False).apply(_assign)
+    p["q"] = p.groupby("ts", group_keys=False, sort=False)["signal_raw"].transform(_q_rank)
     daily_ls = (
         p.dropna(subset=["q", target_col])
         .groupby(["ts", "q"])[target_col].mean()
