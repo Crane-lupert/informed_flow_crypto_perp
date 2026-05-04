@@ -133,11 +133,20 @@ def markov_switching_states(panel_one_symbol: pd.DataFrame, target_col: str = "r
         try:
             mod = MarkovRegression(y, k_regimes=2, exog=x, switching_variance=False)
             res = mod.fit(disp=False)
-            # smoothed (uses full data) and filtered (past only) probabilities
-            p_state0_filt = res.filtered_marginal_probabilities[0]
-            p_state0_smoo = res.smoothed_marginal_probabilities[0]
-            beta_0 = float(res.params.get("x1[0]", res.params[2] if len(res.params) > 2 else np.nan))
-            beta_1 = float(res.params.get("x1[1]", res.params[3] if len(res.params) > 3 else np.nan))
+            # filtered (past only) and smoothed (full-data) state probabilities
+            # filtered_marginal_probabilities is shape (T, k_regimes)
+            fm = np.asarray(res.filtered_marginal_probabilities)
+            sm = np.asarray(res.smoothed_marginal_probabilities)
+            p_state0_filt = fm[:, 0] if fm.ndim == 2 else fm[0]
+            p_state0_smoo = sm[:, 0] if sm.ndim == 2 else sm[0]
+            # params layout (k_regimes=2, 1 exog, switching_variance=False, 7 params):
+            # [p[0,0], p[1,0], const[0], const[1], x1[0]=beta_state0, x1[1]=beta_state1, sigma2]
+            params_arr = np.asarray(res.params).flatten()
+            if len(params_arr) >= 6:
+                beta_0 = float(params_arr[4])
+                beta_1 = float(params_arr[5])
+            else:
+                beta_0 = beta_1 = float("nan")
             # State 0 has FOLLOW / FADE label assigned by sign of slope
             label0 = "FOLLOW" if beta_0 < 0 else "FADE"
             label1 = "FOLLOW" if beta_1 < 0 else "FADE"
